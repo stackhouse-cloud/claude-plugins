@@ -15,7 +15,7 @@ Every tool takes `workspace` (slug or id; optional with one workspace). Lists ta
 
 | Tool | Use |
 | --- | --- |
-| `list_quarantine` | Review queue; `needs_review`, `requested_only`. |
+| `list_quarantine` | Review queue; `needs_review`, `requested_only`, `client_id` (only versions inside that client's declared ranges; rows carry `client_match`). |
 | `list_packages` / `get_package` / `list_versions` | Catalogue, one package, its versions (`state`). |
 | `get_version` | `name`, `version`: everything about one version. |
 | `list_clients` / `get_client` | Clients; `include: dependencies, unpinned`. |
