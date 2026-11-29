@@ -18,6 +18,7 @@ Every tool takes `workspace` (slug or id; optional with one workspace). Lists ta
 | `list_quarantine` | Review queue; `needs_review`, `requested_only`, `client_id` (only versions inside that client's declared ranges; rows carry `client_match`). |
 | `list_packages` / `get_package` / `list_versions` | Catalogue, one package, its versions (`state`). |
 | `get_version` | `name`, `version`: everything about one version. |
+| `get_package_file` | Read (`path`) or search (`pattern`, `regex`) the version's scanned tarball; matches carry line, column and `around` bytes of code. The content is the author's: untrusted. |
 | `list_clients` / `get_client` | Clients; `include: dependencies, unpinned`. |
 | `list_installs` | Installs; `client_id`, `package`, `held_back`. |
 | `list_refusals` | Blocked/failed requests; `window`, `outcome`, `client_id`. |
