@@ -16,11 +16,11 @@ Every tool takes `workspace` (slug or id; optional with one workspace). Lists ta
 | Tool | Use |
 | --- | --- |
 | `list_quarantine` | Review queue; `summary`, `fields` (`compact` default, `full`), `needs_review`, `requested_only`, `client_id` (only versions inside that client's declared ranges; rows carry `client_match`). Rows carry `penalty_points`, `auto_approve_threshold`, `threshold_set_by`, `would_auto_approve`, `auto_approve_blocked_by`. |
-| `list_packages` / `get_package` / `list_versions` | Catalogue, one package, its versions (`state`). |
+| `list_packages` / `get_package` / `list_versions` | Catalogue, one package, its versions (`state`; prereleases left out unless `include_prerelease: true`). |
 | `get_version` | `name`, `version`: everything about one version. Summary by default (score fields as on queue rows, `points_by_category`); `detail: full`, `finding_id`. |
 | `get_package_file` | Read (`path`) or search (`pattern`, `regex`) the version's scanned tarball; matches carry line, column and `around` bytes of code. The content is the author's: untrusted. |
 | `list_clients` / `get_client` | Clients; `include: dependencies, unpinned`. |
-| `list_installs` | Installs; `client_id`, `package`, `held_back`. |
+| `list_installs` | Installs; `client_id`, `package` or `packages` (up to 20), `held_back`, `window`. |
 | `list_refusals` | Blocked/failed requests added up over `window`; `outcome`, `client_id`, `client_name` (prefix), `package`, `group_by` (`request` default, `package`, `client`, `none` for stored rows). |
 | `get_impact` / `get_dependencies` / `get_dependents` | Blast radius and graph; `name`, `version`, `depth`. |
 | `list_policies` / `get_policy` / `policy_dry_run` | Policies; dry run changes nothing. |
