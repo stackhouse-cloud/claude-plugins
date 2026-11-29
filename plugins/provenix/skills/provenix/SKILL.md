@@ -27,6 +27,8 @@ Provenix holds every new npm package version in quarantine, scans it, and lets a
 
 When recommending, cite the evidence: findings and their severities, which scanners ran, the score against the policy threshold, how long it has been held, who is waiting for it. Say what you could not check.
 
+A low score is not a verdict. `get_version` and queue rows carry `penalty_points` (taken off 100 before clamping), `auto_approve_threshold` with `threshold_set_by`, `would_auto_approve`, and `auto_approve_blocked_by` when there is no score: a 0 often means many ordinary findings added up past 100, so read the findings and `points_by_category` before calling a version dangerous.
+
 ## 3. Decisions
 
 `approve_version`, `reject_version`, `reopen_decision`, `confirm_approval`, `cancel_approval`, `rescan_version`, `request_review`, `discover_package`, `mark_alerts_read` change things.

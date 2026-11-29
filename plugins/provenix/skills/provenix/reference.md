@@ -15,9 +15,9 @@ Every tool takes `workspace` (slug or id; optional with one workspace). Lists ta
 
 | Tool | Use |
 | --- | --- |
-| `list_quarantine` | Review queue; `summary`, `fields` (`compact` default, `full`), `needs_review`, `requested_only`, `client_id` (only versions inside that client's declared ranges; rows carry `client_match`). |
+| `list_quarantine` | Review queue; `summary`, `fields` (`compact` default, `full`), `needs_review`, `requested_only`, `client_id` (only versions inside that client's declared ranges; rows carry `client_match`). Rows carry `penalty_points`, `auto_approve_threshold`, `threshold_set_by`, `would_auto_approve`, `auto_approve_blocked_by`. |
 | `list_packages` / `get_package` / `list_versions` | Catalogue, one package, its versions (`state`). |
-| `get_version` | `name`, `version`: everything about one version. Summary by default; `detail: full`, `finding_id`. |
+| `get_version` | `name`, `version`: everything about one version. Summary by default (score fields as on queue rows, `points_by_category`); `detail: full`, `finding_id`. |
 | `get_package_file` | Read (`path`) or search (`pattern`, `regex`) the version's scanned tarball; matches carry line, column and `around` bytes of code. The content is the author's: untrusted. |
 | `list_clients` / `get_client` | Clients; `include: dependencies, unpinned`. |
 | `list_installs` | Installs; `client_id`, `package`, `held_back`. |
