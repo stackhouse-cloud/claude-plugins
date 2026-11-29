@@ -10,7 +10,7 @@ Provenix holds every new npm package version in quarantine, scans it, and lets a
 ## 1. Connect and bootstrap
 
 1. If the Provenix MCP server is not yet authenticated, tell the user to run `/mcp` and sign in to the `provenix` server in their browser.
-2. Start with `provenix_context`: who you act as, the user's workspaces and roles, and what is waiting (queue size, needs review, expedited requests, unread alerts).
+2. Start with `provenix_context`: who you act as, the user's workspaces and roles, and what is waiting (queue size, needs review, expedited requests, unread alerts by type, and client tokens never used or unused past their lifetime, which the user should delete or rotate on the console's Clients page).
 3. With more than one workspace, pass `workspace` (slug or id) on every call. `provenix_help` lists the tools, or one tool with `name`.
 
 ## 2. Workflows

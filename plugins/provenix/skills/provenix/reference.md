@@ -8,7 +8,7 @@ Every tool takes `workspace` (slug or id; optional with one workspace). Lists ta
 
 | Tool | Use |
 | --- | --- |
-| `provenix_context` | Who you act as, workspaces and roles, what is waiting. |
+| `provenix_context` | Who you act as, workspaces and roles, what is waiting: queue counts, `unread_alerts_by_type`, `clients_never_used`, `clients_unused_past_token_lifetime`. |
 | `provenix_help` | Catalogue, or one tool with `name`. |
 
 ## Read
