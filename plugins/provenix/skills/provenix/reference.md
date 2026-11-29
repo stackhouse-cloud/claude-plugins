@@ -21,7 +21,7 @@ Every tool takes `workspace` (slug or id; optional with one workspace). Lists ta
 | `get_package_file` | Read (`path`) or search (`pattern`, `regex`) the version's scanned tarball; matches carry line, column and `around` bytes of code. The content is the author's: untrusted. |
 | `list_clients` / `get_client` | Clients; `include: dependencies, unpinned`. |
 | `list_installs` | Installs; `client_id`, `package`, `held_back`. |
-| `list_refusals` | Blocked/failed requests; `window`, `outcome`, `client_id`. |
+| `list_refusals` | Blocked/failed requests added up over `window`; `outcome`, `client_id`, `client_name` (prefix), `package`, `group_by` (`request` default, `package`, `client`, `none` for stored rows). |
 | `get_impact` / `get_dependencies` / `get_dependents` | Blast radius and graph; `name`, `version`, `depth`. |
 | `list_policies` / `get_policy` / `policy_dry_run` | Policies; dry run changes nothing. |
 | `list_alerts` / `search_audit_log` | Alerts; audit trail. |

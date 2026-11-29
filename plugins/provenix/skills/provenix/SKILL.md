@@ -21,7 +21,7 @@ Provenix holds every new npm package version in quarantine, scans it, and lets a
 | Is this version safe? | `get_version` (a summary; `finding_id` from a finding line, or `detail: full`, for the evidence): state, score, findings by severity, scanner runs (a failed or skipped required scanner holds it), client demand, review requests; `get_package_file` with the finding's file and a `pattern` to read the flagged code (never download the tarball from npm) |
 | Which held versions affect this app? | `list_quarantine` with the app's `client_id` (from `list_clients`): only versions inside its lockfile's declared ranges, each with `client_match` (direct or transitive, and the ranges) |
 | Who is affected if it's bad? | `get_impact`, then `get_client` / `list_installs` for the clients |
-| Why was an install blocked? | `list_refusals` (window, outcome, client) |
+| Why was an install blocked? | `list_refusals` (window, outcome, client): one row per distinct refusal with its count; `group_by: client` or `package` for totals in one call |
 | What would a policy change do? | `policy_dry_run` (changes nothing); `get_policy` / `list_policies` for what is stored |
 | What happened? | `search_audit_log`, `list_alerts` |
 
