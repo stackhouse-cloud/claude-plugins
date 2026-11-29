@@ -11,7 +11,7 @@ Work with Cordo streams, events, views, findings, monitors, and channels over MC
 
 1. If the Cordo MCP server is not yet authenticated, tell the user to complete OAuth 2.1 sign-in in their browser (or run `/mcp` and authenticate the `cordo` server).
 2. Start sessions by calling `cordo_context`:
-   - Returns the signed-in user, non-empty streams (usage/retention), and views.
+   - Returns the signed-in user, non-empty streams (usage/retention), key field hints per stream, and views.
    - Streams with `event_count=0` are omitted; use `manage_streams` for the full list.
 3. Call `cordo_help` (no `name`) for investigation recipes, or `cordo_help(name="query")` for one tool's schema.
 
@@ -28,7 +28,7 @@ Typical flow: `cordo_context` → `describe_stream` → `query` / `top_values` /
 | Goal | Tools |
 | --- | --- |
 | What's broken? | `ops_digest` |
-| What's unusual? | `list_findings` → `get_finding`; `list_patterns` for recurring messages |
+| What's unusual? | `list_findings` (lean rows; `verbose=true` adds reasons and `investigation_path`) → `get_finding`; `list_patterns` for recurring messages |
 | Request timeline | `get_trace` with `request_id` |
 | Neighbours of one event | `event_context` |
 | Aggregates / search | `query` (`count`, `sum`, `avg`, `max`, `p50`/`p95`/`p99`, `events`) |
@@ -40,6 +40,8 @@ Notes for `query` / `sample_events`:
 - Optional `time_basis`: `ingested_at` (default) or `event_time`.
 - Optional `raw_search` searches complete event JSON without choosing a field.
 - Optional `normalize_uri` for route templates; `compare=prior_period` for period-over-period deltas.
+- Event projection (`query` with `aggregate=events`, and `sample_events`): omit `fields` to get the stream's key fields; `fields=["*"]` expands up to 25 catalog fields. Unknown paths are dropped and listed in `omitted_fields` rather than failing; `projected_fields` shows any defaulted projection.
+- Single-stream responses hoist `stream_id` / `stream_name` once instead of repeating them per event.
 - Empty `events` is always `[]` (never omitted).
 
 ## 4. Views, detect, and write tools

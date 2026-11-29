@@ -8,7 +8,7 @@ Call `cordo_help` for the live catalogue and investigation recipes. This file is
 
 | Tool | Use |
 | --- | --- |
-| `cordo_context` | Session primer: user, non-empty streams, views. |
+| `cordo_context` | Session primer: user, non-empty streams with key field hints, views. |
 | `cordo_help` | Catalogue + recipes. Optional `name` for one tool. |
 | `describe_stream` | Metadata, learned field catalog, roles, schema status. |
 
@@ -21,7 +21,7 @@ Call `cordo_help` for the live catalogue and investigation recipes. This file is
 | `sample_events` | Matching event samples. |
 | `recent_events` | Raw Postgres ingest tail. |
 | `summarize_stream` | Volume + top values + samples in one call. |
-| `ops_digest` | Ops triage: volume, status/level mix, slow routes, failing jobs, open findings. |
+| `ops_digest` | Ops triage: volume, status/level mix, app errors vs scanner 404s, error/warn message breakdown, slow routes, failing jobs, open findings. |
 | `get_trace` | Request timeline by `request_id`. |
 | `event_context` | Surrounding events for one `event_id`. |
 
@@ -30,7 +30,7 @@ Call `cordo_help` for the live catalogue and investigation recipes. This file is
 | Tool | Use |
 | --- | --- |
 | `list_patterns` | Mined log patterns for a window. |
-| `list_findings` | Anomaly findings (`open` default). |
+| `list_findings` | Anomaly findings (`open` default). Lean rows; `verbose=true` adds reasons and `investigation_path`. |
 | `get_finding` | One finding with reasons, evidence, next steps. |
 | `manage_findings` | `dismiss` / `reopen` / `mute` / `unmute` / `list_mutes`. |
 
