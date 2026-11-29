@@ -17,7 +17,7 @@ Provenix holds every new npm package version in quarantine, scans it, and lets a
 
 | Question | Tools |
 | --- | --- |
-| What needs review? | `list_quarantine` with `needs_review: true`; `requested_only: true` for what clients are waiting on |
+| What needs review? | `list_quarantine` with `summary: true` first for a large queue, then `needs_review: true` (rows are compact; `fields: full` for everything); `requested_only: true` for what clients are waiting on |
 | Is this version safe? | `get_version`: state, score, findings by severity, scanner runs (a failed or skipped required scanner holds it), client demand, review requests; `get_package_file` with the finding's file and a `pattern` to read the flagged code (never download the tarball from npm) |
 | Which held versions affect this app? | `list_quarantine` with the app's `client_id` (from `list_clients`): only versions inside its lockfile's declared ranges, each with `client_match` (direct or transitive, and the ranges) |
 | Who is affected if it's bad? | `get_impact`, then `get_client` / `list_installs` for the clients |
