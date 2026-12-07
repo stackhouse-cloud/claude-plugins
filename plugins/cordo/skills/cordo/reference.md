@@ -39,7 +39,7 @@ Call `cordo_help` for the live catalogue and investigation recipes. This file is
 | Tool | Use |
 | --- | --- |
 | `manage_views` / `resolve_view` / `tail_view` | Saved views. |
-| `manage_streams` | Stream list/get/create/update/delete. |
+| `manage_streams` | Stream list/get/create/update/delete, including `anomaly_detection` settings (`enabled`, `frequency`, `sensitivity`, `min_events`, `excluded_services`) on create/update. |
 | `manage_stream_api_keys` | Ingest key lifecycle (`reveal_secret: true` on create/rotate). |
 | `ingest_events` | Sample JSON events (not production shipping). |
 | `manage_metrics` | Recorded metric CRUD + series. |
