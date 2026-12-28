@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "uptacular": {
+      "type": "http",
+      "url": "https://www.uptacular.cloud/v1/mcp"
+    }
+  }
+}

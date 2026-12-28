@@ -12,7 +12,7 @@ const REPO_ROOT = path.resolve(
   ".."
 );
 
-test("stackhouse-cloud/claude-plugins repository passes validation and ships quizletto + tixanto + cordo + provenix", async () => {
+test("stackhouse-cloud/claude-plugins repository passes validation and ships quizletto + tixanto + cordo + provenix + uptacular", async () => {
   const result = await validateClaudeMarketplaceRepo(REPO_ROOT);
   assert.deepEqual(result.errors, []);
   assert.equal(result.valid, true);
@@ -153,6 +153,43 @@ test("stackhouse-cloud/claude-plugins repository passes validation and ships qui
     undefined,
     "provenix uses OAuth 2.1 and should not set static auth headers"
   );
+
+  const uptacularEntry = marketplace.plugins.find((p) => p.name === "uptacular");
+  assert.ok(uptacularEntry, "expected uptacular entry in marketplace.json");
+  assert.equal(uptacularEntry.source, "./plugins/uptacular");
+
+  const uptacularManifest = JSON.parse(
+    await fs.readFile(
+      path.join(
+        REPO_ROOT,
+        "plugins",
+        "uptacular",
+        ".claude-plugin",
+        "plugin.json"
+      ),
+      "utf8"
+    )
+  );
+  assert.equal(
+    uptacularManifest.userConfig,
+    undefined,
+    "uptacular uses OAuth 2.1 and should not require userConfig"
+  );
+
+  const uptacularMcp = JSON.parse(
+    await fs.readFile(
+      path.join(REPO_ROOT, "plugins", "uptacular", ".mcp.json"),
+      "utf8"
+    )
+  );
+  const uptacularCfg = uptacularMcp.mcpServers?.uptacular ?? uptacularMcp.uptacular;
+  assert.equal(uptacularCfg?.type, "http");
+  assert.equal(uptacularCfg?.url, "https://www.uptacular.cloud/v1/mcp");
+  assert.equal(
+    uptacularCfg?.headers,
+    undefined,
+    "uptacular uses OAuth 2.1 and should not set static auth headers"
+  );
 });
 
 test("validator rejects common Claude marketplace pitfalls", async () => {
@@ -228,6 +265,27 @@ test("validator rejects common Claude marketplace pitfalls", async () => {
     assert.ok(
       badPlugin.errors.some((e) => e.includes("user_config.api_token")),
       "should reject undeclared user_config placeholder in .mcp.json"
+    );
+
+    // Reject an Uptacular key committed in place of OAuth sign-in
+    await fs.writeFile(
+      path.join(tmpDir, "plugins", "demo", ".mcp.json"),
+      JSON.stringify({
+        mcpServers: {
+          demo: {
+            type: "http",
+            url: "https://example.com/mcp",
+            headers: { Authorization: "Bearer upt_notarealkey123" },
+          },
+        },
+      })
+    );
+
+    const leakedKey = await validateClaudeMarketplaceRepo(tmpDir);
+    assert.equal(leakedKey.valid, false);
+    assert.ok(
+      leakedKey.errors.some((e) => e.includes("hardcoded credential")),
+      "should reject an upt_ key in .mcp.json"
     );
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true });

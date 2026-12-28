@@ -33,6 +33,13 @@
       "description": "Work the npm quarantine queue, investigate versions and their blast radius, and review packages in Provenix from Claude.",
       "category": "security",
       "homepage": "https://www.provenix.cloud"
+    },
+    {
+      "name": "uptacular",
+      "source": "./plugins/uptacular",
+      "description": "Manage status pages, monitors, incidents, and alerts in Uptacular from Claude.",
+      "category": "productivity",
+      "homepage": "https://www.uptacular.cloud"
     }
   ]
 }
