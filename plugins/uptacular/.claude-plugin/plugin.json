@@ -1,0 +1,26 @@
+{
+  "name": "uptacular",
+  "displayName": "Uptacular",
+  "version": "1.0.0",
+  "description": "Manage status pages, monitors, incidents, and alerts in Uptacular from Claude.",
+  "author": {
+    "name": "StackHouse",
+    "url": "https://stackhouse.cloud"
+  },
+  "homepage": "https://www.uptacular.cloud",
+  "repository": "https://github.com/stackhouse-cloud/claude-plugins",
+  "license": "MIT",
+  "icon": "./assets/logo.svg",
+  "supportUrl": "https://stackhouse.cloud/contact",
+  "privacyPolicyUrl": "https://stackhouse.cloud/privacy",
+  "termsOfServiceUrl": "https://stackhouse.cloud/terms",
+  "keywords": [
+    "uptacular",
+    "status-pages",
+    "uptime",
+    "incidents",
+    "monitoring",
+    "mcp",
+    "stackhouse"
+  ]
+}
